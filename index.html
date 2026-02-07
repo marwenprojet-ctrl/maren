@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mardir – Frozen Food</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --primary:#0b4f6c;
+      --primary2:#0ea5e9;
+      --accent:#22c55e;
+      --ring: rgba(14,165,233,.25);
+      --shadow: 0 18px 50px rgba(15, 23, 42, .08);
+      --shadow2: 0 10px 25px rgba(15, 23, 42, .10);
+      --radius: 18px;
+      --radius2: 26px;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220;
+      --card:#0f1b33;
+      --text:#e5e7eb;
+      --muted:#9aa4b2;
+      --primary:#60a5fa;
+      --primary2:#22d3ee;
+      --accent:#22c55e;
+      --ring: rgba(34,211,238,.22);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --shadow2: 0 10px 25px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(14,165,233,.12), transparent 60%),
+                  radial-gradient(1000px 500px at 90% 20%, rgba(34,197,94,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    .topbar{
+      background: linear-gradient(90deg, rgba(11,79,108,.95), rgba(14,165,233,.85));
+      color:#fff;
+      padding:10px 16px;
+      font-size:14px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+    .topbar strong{font-weight:700}
+    .topbar a{color:#fff; text-decoration:underline; text-underline-offset:3px}
+
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15,23,42,.06);
+    }
+    [data-theme="dark"] header{
+      background: rgba(11,18,32,.65);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .navwrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:220px;
+    }
+    .brand img{
+      height:44px; width:auto;
+      border-radius:12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.10);
+    }
+    .brand .title{
+      display:flex;
+      flex-direction:column;
+      line-height:1.05;
+    }
+    .brand .title b{font-size:15px}
+    .brand .title span{font-size:12px; color:var(--muted)}
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--text);
+      font-weight:600;
+      font-size:14px;
+      padding:10px 12px;
+      border-radius:999px;
+      transition:.2s ease;
+      opacity:.9;
+    }
+    nav a:hover{background: rgba(14,165,233,.10); opacity:1}
+    nav a.active{
+      background: rgba(14,165,233,.16);
+      box-shadow: 0 0 0 4px var(--ring);
+      opacity:1;
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:220px;
+      justify-content:flex-end;
+    }
+    .iconbtn{
+      border:none;
+      background: rgba(15,23,42,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+    }
+    [data-theme="dark"] .iconbtn{background: rgba(255,255,255,.08)}
+    .iconbtn:hover{transform: translateY(-1px); box-shadow: var(--shadow2)}
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      text-decoration:none;
+      color:#fff;
+      font-weight:700;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      box-shadow: 0 14px 30px rgba(14,165,233,.22);
+      transition: .2s ease;
+      white-space:nowrap;
+      border:none;
+      cursor:pointer;
+    }
+    .cta:hover{transform: translateY(-1px); filter:saturate(1.05)}
+    .cta small{opacity:.85; font-weight:600}
+
+    section{
+      max-width:1200px;
+      margin:0 auto;
+      padding:64px 18px;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:center;
+      padding-top:26px;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .brand{min-width:auto}
+      .actions{min-width:auto}
+    }
+
+    .heroCard{
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.62));
+      border: 1px solid rgba(15,23,42,.06);
+      border-radius: var(--radius2);
+      padding:28px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    [data-theme="dark"] .heroCard{
+      background: linear-gradient(180deg, rgba(15,27,51,.72), rgba(15,27,51,.58));
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute;
+      inset:-120px -120px auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(circle, rgba(34,197,94,.25), transparent 60%);
+      transform: rotate(25deg);
+    }
+    .heroCard:after{
+      content:"";
+      position:absolute;
+      inset:auto auto -140px -120px;
+      width:320px; height:320px;
+      background: radial-gradient(circle, rgba(14,165,233,.22), transparent 60%);
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      font-size:42px;
+      line-height:1.1;
+      letter-spacing:-.8px;
+    }
+    .badgeRow{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin: 10px 0 16px;
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(34,197,94,.10);
+      color: var(--text);
+      border: 1px solid rgba(34,197,94,.18);
+      font-size:13px;
+      font-weight:700;
+    }
+    .badge.blue{
+      background: rgba(14,165,233,.10);
+      border: 1px solid rgba(14,165,233,.18);
+    }
+
+    .hero p{
+      margin:0 0 18px;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    .heroBtns{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .sectionTitle{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:16px;
+      flex-wrap:wrap;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.3px;
+    }
+    .sectionTitle p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .tools{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 18px 0 26px;
+      align-items:center;
+    }
+    .search{
+      flex:1;
+      min-width:240px;
+      display:flex;
+      gap:10px;
+      background: var(--card);
+      border-radius:999px;
+      padding:10px 12px;
+      border: 1px solid rgba(15,23,42,.06);
+      box-shadow: 0 10px 20px rgba(15,23,42,.06);
+    }
+    [data-theme="dark"] .search{border-color: rgba(255,255,255,.10)}
+    .search input{
+      border:none; outline:none; background:transparent;
+      width:100%;
+      font-size:14px;
+      color:var(--text);
+    }
+    .pillRow{display:flex; gap:8px; flex-wrap:wrap}
+    .pill{
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      font-size:13px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(14,165,233,.10);
+      color: var(--text);
+      border: 1px solid rgba(14,165,233,.16);
+      transition:.2s ease;
+    }
+    .pill:hover{transform: translateY(-1px)}
+    .pill.active{
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#fff;
+      border-color: transparent;
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:18px;
+    }
+    @media(max-width:1050px){ .grid{grid-template-columns: repeat(3, 1fr)}}
+    @media(max-width:760px){ .grid{grid-template-columns: repeat(2, 1fr)}}
+    @media(max-width:480px){ .grid{grid-template-columns: 1fr}}
+
+    .card{
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(15,23,42,.06);
+      overflow:hidden;
+      box-shadow: var(--shadow2);
+      transition: .22s ease;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      min-height: 100%;
+    }
+    [data-theme="dark"] .card{border-color: rgba(255,255,255,.10)}
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .thumb{
+      height:170px;
+      background: linear-gradient(135deg, rgba(14,165,233,.20), rgba(34,197,94,.18));
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .thumb .tag{
+      position:absolute;
+      left:12px;
+      top:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      background: rgba(255,255,255,.92);
+      color: var(--text);
+      border: 1px solid rgba(15,23,42,.08);
+    }
+    [data-theme="dark"] .thumb .tag{
+      background: rgba(15,27,51,.92);
+      border-color: rgba(255,255,255,.10);
+    }
+
+    .content{
+      padding:14px 14px 16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+    .content h3{
+      margin:0;
+      font-size:16px;
+      letter-spacing:-.2px;
+    }
+    .content .meta{
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      font-size:13px;
+      color: var(--muted);
+    }
+    .price{
+      font-size:14px;
+      font-weight:900;
+      color: var(--primary);
+    }
+    .desc{font-size:13px; color: var(--muted); margin:0}
+
+    .cardBtns{
+      margin-top:auto;
+      display:flex;
+      gap:10px;
+    }
+    .smallBtn{
+      flex:1;
+      border:none;
+      cursor:pointer;
+      padding:10px 12px;
+      border-radius: 12px;
+      font-weight:900;
+      font-size:13px;
+      transition:.2s ease;
+    }
+    .smallBtn.primary{
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color:#fff;
+    }
+    .smallBtn.ghost{
+      background: rgba(15,23,42,.06);
+      color: var(--text);
+      border: 1px solid rgba(15,23,42,.06);
+    }
+    [data-theme="dark"] .smallBtn.ghost{background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.08)}
+    .smallBtn:hover{transform: translateY(-1px); box-shadow: 0 10px 20px rgba(0,0,0,.08)}
+
+    .panel{
+      background: var(--card);
+      border: 1px solid rgba(15,23,42,.06);
+      border-radius: var(--radius2);
+      padding: 22px;
+      box-shadow: var(--shadow2);
+    }
+    [data-theme="dark"] .panel{border-color: rgba(255,255,255,.10)}
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+    }
+    @media(max-width:900px){ .twoCol{grid-template-columns:1fr}}
+
+    .contactRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .btnSecondary{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(15,23,42,.06);
+      color:var(--text);
+      text-decoration:none;
+      font-weight:800;
+      transition:.2s ease;
+      border: 1px solid rgba(15,23,42,.06);
+      cursor:pointer;
+    }
+    [data-theme="dark"] .btnSecondary{background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.08)}
+    .btnSecondary:hover{transform:translateY(-1px); box-shadow: var(--shadow2)}
+
+    footer{
+      padding: 22px 18px;
+      text-align:center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .modalBackdrop{
+      position:fixed; inset:0;
+      background: rgba(2,6,23,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index:100;
+    }
+    .modalBackdrop.show{display:flex}
+    .modal{
+      width:min(940px, 100%);
+      background: var(--card);
+      border-radius: var(--radius2);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media(max-width:850px){ .modal{grid-template-columns:1fr}}
+    .modalImg{
+      min-height: 320px;
+      background: linear-gradient(135deg, rgba(14,165,233,.22), rgba(34,197,94,.18));
+    }
+    .modalImg img{width:100%; height:100%; object-fit:cover; display:block}
+    .modalBody{padding:18px}
+    .modalBody h3{margin:0 0 6px}
+    .modalBody p{margin:0 0 14px; color:var(--muted)}
+    .modalBody .row{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      margin-bottom:14px;
+    }
+    .closeBtn{
+      border:none; cursor:pointer;
+      padding:10px 12px;
+      border-radius: 12px;
+      background: rgba(15,23,42,.06);
+      color: var(--text);
+      font-weight:900;
+    }
+    [data-theme="dark"] .closeBtn{background: rgba(255,255,255,.08)}
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    ❄️ <strong>Mardir Frozen Food</strong> — Commande via Instagram DM • <a href="#menu">Voir le menu</a>
+  </div>
+
+  <header>
+    <div class="navwrap">
+      <div class="brand">
+        <img src="logo-mardir.png" alt="Mardir Logo" onerror="this.style.display='none'">
+        <div class="title">
+          <b>Mardir</b>
+          <span>Frozen Food</span>
+        </div>
+      </div>
+
+      <nav id="nav">
+        <a href="#accueil">Accueil</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <button class="iconbtn" id="themeBtn" title="Mode clair / sombre">🌓</button>
+        <!-- Commander (navbar) -> affiche le message -->
+        <button class="cta" id="orderNavBtn" type="button">
+          💬 Commander <small>DM</small>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="accueil">
+    <div class="heroCard">
+      <div class="badgeRow">
+        <span class="badge">❄️ Surgelé premium</span>
+        <span class="badge blue">🍽️ Fait maison</span>
+        <span class="badge">⚡ Prêt en minutes</span>
+      </div>
+
+      <h1>Mardir Frozen Food</h1>
+      <p>
+        Pour passer une commande, vous pouvez nous envoyer un message directement sur notre page Instagram ou Facebook,
+        ou bien nous appeler directement sur notre numéro. Nous restons à votre disposition pour toute information 📞💬
+      </p>
+
+      <div class="heroBtns">
+        <a class="cta" href="#menu" style="text-decoration:none">🍴 Explorer le menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="sectionTitle">
+      <div>
+        <h2>Notre Menu</h2>
+        <p>16 cartes • Prix exacts du menu</p>
+      </div>
+      <p id="counter"></p>
+    </div>
+
+    <div class="tools">
+      <div class="search">
+        🔎
+        <input id="searchInput" type="text" placeholder="Rechercher (ex: kunafa, crevette, samsa...)">
+      </div>
+
+      <div class="pillRow" id="filters">
+        <button class="pill active" data-filter="all">Tous</button>
+        <button class="pill" data-filter="sale">Salé</button>
+        <button class="pill" data-filter="sucre">Sucré</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- ==================== BRICK DANOUNI (3) ==================== -->
+      <article class="card" data-category="sale" data-name="Brick Danouni Poulet" data-price="45 DT / Kg"
+        data-desc="Brick Danouni (Poulet) — vendu au kilo." data-group="Brick Danouni">
+        <div class="thumb">
+          <img src="images/brik.jpeg" alt="Brick Danouni Poulet" data-fallback="A">
+          <span class="tag">Brick • 1/3</span>
+        </div>
+        <div class="content">
+          <h3>Brick Danouni — Poulet</h3>
+          <div class="meta"><span>Brick Danouni</span><span class="price">45 DT / Kg</span></div>
+          <p class="desc">Brick Danouni (Poulet) — vendu au kilo.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <!-- Commander (carte) -> affiche le message -->
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sale" data-name="Brick Danouni Crevette" data-price="50 DT / Kg"
+        data-desc="Brick Danouni (Crevette) — vendu au kilo." data-group="Brick Danouni">
+        <div class="thumb">
+          <img src="images/brik.jpeg" alt="Brick Danouni Crevette" data-fallback="B">
+          <span class="tag">Brick • 2/3</span>
+        </div>
+        <div class="content">
+          <h3>Brick Danouni — Crevette</h3>
+          <div class="meta"><span>Brick Danouni</span><span class="price">50 DT / Kg</span></div>
+          <p class="desc">Brick Danouni (Crevette) — vendu au kilo.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sale" data-name="Brick Danouni Viande" data-price="50 DT / Kg"
+        data-desc="Brick Danouni (Viande) — vendu au kilo." data-group="Brick Danouni">
+        <div class="thumb">
+          <img src="images/brik.jpeg" alt="Brick Danouni Viande" data-fallback="C">
+          <span class="tag">Brick • 3/3</span>
+        </div>
+        <div class="content">
+          <h3>Brick Danouni — Viande</h3>
+          <div class="meta"><span>Brick Danouni</span><span class="price">50 DT / Kg</span></div>
+          <p class="desc">Brick Danouni (Viande) — vendu au kilo.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== LASAGNES (3) ==================== -->
+      <article class="card" data-category="sale" data-name="Lasagne Viande" data-price="20 DT"
+        data-desc="Lasagne Viande — portion." data-group="Lasagnes">
+        <div class="thumb">
+          <img src="images/las.jpeg" alt="Lasagne Viande" data-fallback="D">
+          <span class="tag">Lasagne • 1/3</span>
+        </div>
+        <div class="content">
+          <h3>Lasagne — Viande</h3>
+          <div class="meta"><span>Lasagnes</span><span class="price">20 DT</span></div>
+          <p class="desc">Lasagne Viande — portion.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sale" data-name="Lasagne Poulet" data-price="15 DT"
+        data-desc="Lasagne Poulet — portion." data-group="Lasagnes">
+        <div class="thumb">
+          <img src="images/las.jpeg" alt="Lasagne Poulet" data-fallback="E">
+          <span class="tag">Lasagne • 2/3</span>
+        </div>
+        <div class="content">
+          <h3>Lasagne — Poulet</h3>
+          <div class="meta"><span>Lasagnes</span><span class="price">15 DT</span></div>
+          <p class="desc">Lasagne Poulet — portion.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sale" data-name="Lasagne Crevette" data-price="20 DT"
+        data-desc="Lasagne Crevette — portion." data-group="Lasagnes">
+        <div class="thumb">
+          <img src="images/las.jpeg" alt="Lasagne Crevette" data-fallback="F">
+          <span class="tag">Lasagne • 3/3</span>
+        </div>
+        <div class="content">
+          <h3>Lasagne — Crevette</h3>
+          <div class="meta"><span>Lasagnes</span><span class="price">20 DT</span></div>
+          <p class="desc">Lasagne Crevette — portion.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== KUNAFA (5) ==================== -->
+      <article class="card" data-category="sucre" data-name="Kunafa Pistache" data-price="25 DT"
+        data-desc="Kunafa Pistache — pièce." data-group="Kunafa">
+        <div class="thumb">
+          <img src="images/kunefa.jpeg" alt="Kunafa Pistache" data-fallback="G">
+          <span class="tag">Kunafa • 1/5</span>
+        </div>
+        <div class="content">
+          <h3>Kunafa — Pistache</h3>
+          <div class="meta"><span>Kunafa</span><span class="price">25 DT</span></div>
+          <p class="desc">Kunafa Pistache — pièce.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sucre" data-name="Kunafa Nutella" data-price="20 DT"
+        data-desc="Kunafa Nutella — pièce." data-group="Kunafa">
+        <div class="thumb">
+          <img src="images/kunefa.jpeg" alt="Kunafa Nutella" data-fallback="H">
+          <span class="tag">Kunafa • 2/5</span>
+        </div>
+        <div class="content">
+          <h3>Kunafa — Nutella</h3>
+          <div class="meta"><span>Kunafa</span><span class="price">20 DT</span></div>
+          <p class="desc">Kunafa Nutella — pièce.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sucre" data-name="Kunafa Noisette" data-price="20 DT"
+        data-desc="Kunafa Noisette — pièce." data-group="Kunafa">
+        <div class="thumb">
+          <img src="images/kunefa.jpeg" alt="Kunafa Noisette" data-fallback="I">
+          <span class="tag">Kunafa • 3/5</span>
+        </div>
+        <div class="content">
+          <h3>Kunafa — Noisette</h3>
+          <div class="meta"><span>Kunafa</span><span class="price">20 DT</span></div>
+          <p class="desc">Kunafa Noisette — pièce.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sucre" data-name="Kunafa Viande" data-price="20 DT"
+        data-desc="Kunafa Viande — pièce (selon le menu)." data-group="Kunafa">
+        <div class="thumb">
+          <img src="images/kunefa.jpeg" alt="Kunafa Viande" data-fallback="J">
+          <span class="tag">Kunafa • 4/5</span>
+        </div>
+        <div class="content">
+          <h3>Kunafa — Viande</h3>
+          <div class="meta"><span>Kunafa</span><span class="price">20 DT</span></div>
+          <p class="desc">Kunafa Viande — pièce (selon le menu).</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sucre" data-name="Kunafa Fromage" data-price="15 DT"
+        data-desc="Kunafa Fromage — pièce." data-group="Kunafa">
+        <div class="thumb">
+          <img src="images/kunefa.jpeg" alt="Kunafa Fromage" data-fallback="K">
+          <span class="tag">Kunafa • 5/5</span>
+        </div>
+        <div class="content">
+          <h3>Kunafa — Fromage</h3>
+          <div class="meta"><span>Kunafa</span><span class="price">15 DT</span></div>
+          <p class="desc">Kunafa Fromage — pièce.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== CREVETTE (2) ==================== -->
+      <article class="card" data-category="sale" data-name="Crevette Panée" data-price="60 DT / Kg"
+        data-desc="Crevette panée — vendu au kilo." data-group="Crevette">
+        <div class="thumb">
+          <img src="images/creuvette.jpeg" alt="Crevette Panée" data-fallback="L">
+          <span class="tag">Crevette • 1/2</span>
+        </div>
+        <div class="content">
+          <h3>Crevette — Panée</h3>
+          <div class="meta"><span>Crevette</span><span class="price">60 DT / Kg</span></div>
+          <p class="desc">Crevette panée — vendu au kilo.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sale" data-name="Crevette Farcie Poulpe Panée" data-price="90 DT / Kg"
+        data-desc="Crevette farcie + poulpe panée — vendu au kilo." data-group="Crevette">
+        <div class="thumb">
+          <img src="images/creuvette.jpeg" alt="Crevette Farcie Poulpe Panée" data-fallback="M">
+          <span class="tag">Crevette • 2/2</span>
+        </div>
+        <div class="content">
+          <h3>Crevette Farcie — Poulpe Panée</h3>
+          <div class="meta"><span>Crevette</span><span class="price">90 DT / Kg</span></div>
+          <p class="desc">Crevette farcie + poulpe panée — vendu au kilo.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== BOULES (1) ==================== -->
+      <article class="card" data-category="sale" data-name="Boules de Poulet aux Crevettes" data-price="50 DT / Kg"
+        data-desc="Boules de poulet aux crevettes — vendu au kilo." data-group="Boules">
+        <div class="thumb">
+          <img src="images/boulles.jpeg" alt="Boules de Poulet aux Crevettes" data-fallback="N">
+          <span class="tag">Boules • 1/1</span>
+        </div>
+        <div class="content">
+          <h3>Boules de Poulet aux Crevettes</h3>
+          <div class="meta"><span>Boules</span><span class="price">50 DT / Kg</span></div>
+          <p class="desc">Boules de poulet aux crevettes — vendu au kilo.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SAMSA (2) ==================== -->
+      <article class="card" data-category="sale" data-name="Samsa Salée Viande" data-price="40 DT / Kg"
+        data-desc="Samsa salée (Viande) — vendu au kilo." data-group="Samsa">
+        <div class="thumb">
+          <img src="images/samsa.jpeg" alt="Samsa Salée Viande" data-fallback="O">
+          <span class="tag">Samsa • 1/2</span>
+        </div>
+        <div class="content">
+          <h3>Samsa Salée — Viande</h3>
+          <div class="meta"><span>Samsa</span><span class="price">40 DT / Kg</span></div>
+          <p class="desc">Samsa salée (Viande) — vendu au kilo.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sale" data-name="Samsa Salée Poulet" data-price="30 DT / Kg"
+        data-desc="Samsa salée (Poulet) — vendu au kilo." data-group="Samsa">
+        <div class="thumb">
+          <img src="images/samsa.jpeg" alt="Samsa Salée Poulet" data-fallback="P">
+          <span class="tag">Samsa • 2/2</span>
+        </div>
+        <div class="content">
+          <h3>Samsa Salée — Poulet</h3>
+          <div class="meta"><span>Samsa</span><span class="price">30 DT / Kg</span></div>
+          <p class="desc">Samsa salée (Poulet) — vendu au kilo.</p>
+          <div class="cardBtns">
+            <button class="smallBtn ghost btnDetails">Détails</button>
+            <button class="smallBtn primary btnOrder">Commander</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="panel twoCol">
+      <div>
+        <h2 style="margin:0 0 8px;">À propos de Mardir</h2>
+        <p style="margin:0; color:var(--muted)">
+          Mardir propose une sélection de plats et douceurs faits maison, préparés avec soin,
+          puis conservés à froid pour préserver fraîcheur, goût et qualité.
+        </p>
+        <div class="badgeRow" style="margin-top:14px">
+          <span class="badge blue">🧾 Qualité</span>
+          <span class="badge">⏱️ Rapide</span>
+          <span class="badge blue">❄️ Frozen</span>
+        </div>
+      </div>
+      <div class="mini" style="box-shadow:none; border:none; background:transparent; padding:0"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="panel">
+      <h2 style="margin:0 0 8px;">Contact</h2>
+      <p style="margin:0; color:var(--muted)">Disponible pour vos commandes et questions.</p>
+
+      <div class="contactRow">
+        <a class="btnSecondary" href="tel:21087957">📞 21087957</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Mardir – Frozen Food</footer>
+
+  <div class="modalBackdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Détails produit">
+      <div class="modalImg"><img id="modalImg" src="" alt=""></div>
+      <div class="modalBody">
+        <div class="row">
+          <div>
+            <h3 id="modalTitle"></h3>
+            <div style="color:var(--muted); font-size:13px" id="modalGroup"></div>
+          </div>
+          <button class="closeBtn" id="closeModal">✕</button>
+        </div>
+        <p id="modalDesc"></p>
+        <div class="row">
+          <div><b>Prix :</b> <span class="price" id="modalPrice"></span></div>
+          <div style="color:var(--muted); font-size:13px">❄️ Surgelé</div>
+        </div>
+        <button class="smallBtn primary" id="modalOrder" style="width:100%; border-radius:14px">
+          Commander
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Message unique affiché partout =====
+    const ORDER_MESSAGE =
+`Pour passer une commande, vous pouvez nous envoyer un message directement sur notre page Instagram ou Facebook, ou bien nous appeler directement sur notre numéro.
+Nous restons à votre disposition pour toute information 📞💬`;
+
+    function showOrderInfo(){
+      alert(ORDER_MESSAGE);
+    }
+
+    // ===== Theme =====
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("mardir_theme");
+    if(savedTheme) root.setAttribute("data-theme", savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      if(next === "dark") root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+      localStorage.setItem("mardir_theme", next);
+    });
+
+    // ===== Active nav =====
+    const sections = [...document.querySelectorAll("section[id]")];
+    const navLinks = [...document.querySelectorAll("#nav a")];
+    const setActiveLink = () => {
+      const y = window.scrollY + 120;
+      let currentId = sections[0]?.id || "";
+      for (const s of sections) if (y >= s.offsetTop) currentId = s.id;
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentId));
+    };
+    window.addEventListener("scroll", setActiveLink);
+    setActiveLink();
+
+    // ===== Fallback images =====
+    const fallbackSVG = (seed) => {
+      const gradients = [
+        ["#0ea5e9","#22c55e"],
+        ["#60a5fa","#22d3ee"],
+        ["#22c55e","#a3e635"],
+        ["#38bdf8","#34d399"]
+      ];
+      const g = gradients[seed % gradients.length];
+      const svg =
+        `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'>
+          <defs>
+            <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+              <stop offset='0' stop-color='${g[0]}' stop-opacity='.35'/>
+              <stop offset='1' stop-color='${g[1]}' stop-opacity='.30'/>
+            </linearGradient>
+          </defs>
+          <rect width='1200' height='700' fill='url(#g)'/>
+          <circle cx='950' cy='120' r='160' fill='${g[0]}' fill-opacity='.20'/>
+          <circle cx='240' cy='620' r='220' fill='${g[1]}' fill-opacity='.18'/>
+          <text x='70' y='120' font-family='Poppins, Arial' font-size='64' font-weight='800' fill='#0f172a' fill-opacity='.85'>Mardir</text>
+          <text x='70' y='175' font-family='Poppins, Arial' font-size='28' font-weight='700' fill='#0f172a' fill-opacity='.55'>Frozen Food</text>
+         </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    };
+
+    document.querySelectorAll(".thumb img").forEach((img, i) => {
+      const applyFallback = () => { img.src = fallbackSVG(i + 1); };
+      if(!img.getAttribute("src") || img.getAttribute("src").trim() === "") applyFallback();
+      img.addEventListener("error", applyFallback, { once:true });
+    });
+
+    // ===== Search & filters =====
+    const searchInput = document.getElementById("searchInput");
+    const filterBtns = [...document.querySelectorAll("#filters .pill")];
+    const cards = [...document.querySelectorAll("#grid .card")];
+    const counter = document.getElementById("counter");
+    let activeFilter = "all";
+
+    function render() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const cat = card.dataset.category;
+        const name = (card.dataset.name || "").toLowerCase();
+        const group = (card.dataset.group || "").toLowerCase();
+        const desc = (card.dataset.desc || "").toLowerCase();
+
+        const matchFilter = activeFilter === "all" ? true : cat === activeFilter;
+        const matchSearch = !q ? true : (name.includes(q) || group.includes(q) || desc.includes(q));
+
+        const show = matchFilter && matchSearch;
+        card.style.display = show ? "" : "none";
+        if(show) visible++;
+      });
+
+      counter.textContent = visible + " article(s) affiché(s)";
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+    searchInput.addEventListener("input", render);
+    render();
+
+    // ===== Modal details =====
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModal = document.getElementById("closeModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalGroup = document.getElementById("modalGroup");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalImg = document.getElementById("modalImg");
+    const modalOrder = document.getElementById("modalOrder");
+
+    let currentProduct = null;
+
+    function openModal(card){
+      currentProduct = card;
+      modalTitle.textContent = card.dataset.name || "";
+      modalGroup.textContent = card.dataset.group || "";
+      modalDesc.textContent = card.dataset.desc || "";
+      modalPrice.textContent = card.dataset.price || "";
+      const img = card.querySelector(".thumb img");
+      modalImg.src = img?.src || fallbackSVG(99);
+
+      modalBackdrop.classList.add("show");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function hideModal(){
+      modalBackdrop.classList.remove("show");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      currentProduct = null;
+    }
+
+    closeModal.addEventListener("click", hideModal);
+    modalBackdrop.addEventListener("click", (e) => { if(e.target === modalBackdrop) hideModal(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape") hideModal(); });
+
+    // ===== Commander -> affiche le message partout =====
+    function goOrder(){
+      showOrderInfo();
+    }
+
+    document.querySelectorAll(".btnDetails").forEach(btn => {
+      btn.addEventListener("click", () => openModal(btn.closest(".card")));
+    });
+    document.querySelectorAll(".btnOrder").forEach(btn => {
+      btn.addEventListener("click", () => goOrder());
+    });
+    modalOrder.addEventListener("click", () => goOrder());
+
+    // Navbar Commander
+    document.getElementById("orderNavBtn")?.addEventListener("click", showOrderInfo);
+  </script>
+
+</body>
+</html>
